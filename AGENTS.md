@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## LAM architecture
+- Keep the six product sections as separate TanStack file routes and shared navigation in the root Shell; this preserves direct links and future API integration.
+- The LAM provider holds session-only demo state, while client-safe models and execution/scheduling rules live in src/lib/lam-*.ts; replacing simulation with FastAPI must not couple API calls to presentational components.
+- Use semantic LAM CSS tokens for light/dark styling and preserve history when tasks are archived or retried; these are product invariants.
+- Never execute operating-system commands or store real credentials in this frontend prototype; all Windows service indicators must be identified as simulated.

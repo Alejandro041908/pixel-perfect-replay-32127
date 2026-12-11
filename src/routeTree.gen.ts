@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutomatizacionesRouteImport } from './routes/automatizaciones'
+import { Route as ConfiguracionRouteImport } from './routes/configuracion'
+import { Route as EjecucionesRouteImport } from './routes/ejecuciones'
+import { Route as LogsRouteImport } from './routes/logs'
+import { Route as ProgramacionesRouteImport } from './routes/programaciones'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomatizacionesRoute = AutomatizacionesRouteImport.update({
+  id: '/automatizaciones',
+  path: '/automatizaciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracionRoute = ConfiguracionRouteImport.update({
+  id: '/configuracion',
+  path: '/configuracion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EjecucionesRoute = EjecucionesRouteImport.update({
+  id: '/ejecuciones',
+  path: '/ejecuciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogsRoute = LogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramacionesRoute = ProgramacionesRouteImport.update({
+  id: '/programaciones',
+  path: '/programaciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/automatizaciones': typeof AutomatizacionesRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/ejecuciones': typeof EjecucionesRoute
+  '/logs': typeof LogsRoute
+  '/programaciones': typeof ProgramacionesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/automatizaciones': typeof AutomatizacionesRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/ejecuciones': typeof EjecucionesRoute
+  '/logs': typeof LogsRoute
+  '/programaciones': typeof ProgramacionesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/automatizaciones': typeof AutomatizacionesRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/ejecuciones': typeof EjecucionesRoute
+  '/logs': typeof LogsRoute
+  '/programaciones': typeof ProgramacionesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/automatizaciones'
+    | '/configuracion'
+    | '/ejecuciones'
+    | '/logs'
+    | '/programaciones'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/automatizaciones'
+    | '/configuracion'
+    | '/ejecuciones'
+    | '/logs'
+    | '/programaciones'
+  id:
+    | '__root__'
+    | '/'
+    | '/automatizaciones'
+    | '/configuracion'
+    | '/ejecuciones'
+    | '/logs'
+    | '/programaciones'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutomatizacionesRoute: typeof AutomatizacionesRoute
+  ConfiguracionRoute: typeof ConfiguracionRoute
+  EjecucionesRoute: typeof EjecucionesRoute
+  LogsRoute: typeof LogsRoute
+  ProgramacionesRoute: typeof ProgramacionesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automatizaciones': {
+      id: '/automatizaciones'
+      path: '/automatizaciones'
+      fullPath: '/automatizaciones'
+      preLoaderRoute: typeof AutomatizacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracion': {
+      id: '/configuracion'
+      path: '/configuracion'
+      fullPath: '/configuracion'
+      preLoaderRoute: typeof ConfiguracionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ejecuciones': {
+      id: '/ejecuciones'
+      path: '/ejecuciones'
+      fullPath: '/ejecuciones'
+      preLoaderRoute: typeof EjecucionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logs': {
+      id: '/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof LogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programaciones': {
+      id: '/programaciones'
+      path: '/programaciones'
+      fullPath: '/programaciones'
+      preLoaderRoute: typeof ProgramacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutomatizacionesRoute: AutomatizacionesRoute,
+  ConfiguracionRoute: ConfiguracionRoute,
+  EjecucionesRoute: EjecucionesRoute,
+  LogsRoute: LogsRoute,
+  ProgramacionesRoute: ProgramacionesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

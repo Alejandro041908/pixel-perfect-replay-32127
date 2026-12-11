@@ -1,0 +1,3 @@
+import { z } from 'zod';
+export const moduleSearch = z.object({q:z.string().optional(),status:z.string().optional(),language:z.string().optional(),page:z.number().optional(),period:z.string().optional(),tab:z.string().optional(),type:z.string().optional(),date:z.string().optional(),execution:z.string().optional()});
+export function pageHead(title:string,description:string) {return {meta:[{title:`${title} · LAM`},{name:'description',content:description},{property:'og:title',content:`${title} · Local Automation Manager`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};}
