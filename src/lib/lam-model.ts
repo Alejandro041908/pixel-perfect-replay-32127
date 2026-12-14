@@ -30,3 +30,7 @@ export function canRun(task: Automation, executions: Execution[], scheduled = fa
 export function redact(text: string): string { return text.replace(/(password|token|secret|contraseña)\s*[=:]\s*\S+/gi, '$1=[OCULTO]'); }
 export function formatDate(date: string, short = false) { return new Date(date).toLocaleString('es-MX', { timeZone:'America/Monterrey', ...(short ? {hour:'2-digit', minute:'2-digit', hour12:false} : {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:false}) }); }
 export function durationLabel(seconds: number) { return seconds >= 60 ? `${Math.floor(seconds/60)} min ${seconds%60} s` : `${seconds} s`; }
+
+export function requiresSettingsConfirmation(current: {root:string;maxProcesses:number;python:string;node:string}, next: {root:string;maxProcesses:number;python:string;node:string}, executions: Execution[]): boolean {
+ return executions.some(e=>e.status==='RUNNING') && (current.root!==next.root || current.maxProcesses!==next.maxProcesses || current.python!==next.python || current.node!==next.node);
+}
