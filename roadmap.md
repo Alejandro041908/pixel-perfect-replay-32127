@@ -1,5 +1,6 @@
-# LAM prototype
-- [x] Build shared shell and dashboard with realistic activity.
-- [x] Add automation forms, scheduling, execution simulation and details.
-- [x] Add log filtering/export and configuration with dark theme.
-- [x] Verify principal interactions, rules and visual layout.
+# AutoSchedule
+- [ ] Simplificar notificaciones, marca y configuración.
+- [ ] Añadir pestañas ETL/Bots y programas secuenciales.
+- [ ] Mostrar últimas cinco ejecuciones por automatización.
+- [ ] Comprobar reglas e interacciones en pantalla.
+- [ ] Aplicar clasificación: ETL de bases de datos, Bots de Selenium/Outlook; otras tareas solo en Principal.

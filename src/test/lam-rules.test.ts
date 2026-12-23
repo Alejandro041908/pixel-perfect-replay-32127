@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { authorizedPath, canRun, initialAutomations, initialExecutions, redact, requiresSettingsConfirmation } from '@/lib/lam-model';
+import { authorizedPath, canRun, initialAutomations, initialExecutions, redact, requiresSettingsConfirmation, validProgramPath, inCategory, automationCategory, advanceProgram, latestExecutions, type ProgramStep } from '@/lib/lam-model';
 import { nextSchedule, validateCron, scheduleWeekDays } from '@/lib/lam-scheduling';
 describe('LAM execution and security rules',()=>{
  const task=initialAutomations[0]!;
@@ -23,3 +23,14 @@ describe('LAM scheduling in America/Monterrey',()=>{
  it('does not calculate invalid schedules',()=>{expect(nextSchedule({...input,type:'Cron',cron:'99 2 * * *'},now)).toBe(null);expect(nextSchedule({...input,type:'Semanal',days:[]},now)).toBe(null);expect(nextSchedule({...input,interval:0},now)).toBe(null);});
  it('rejects a past one-time date',()=>expect(nextSchedule({...input,type:'Única',date:'2026-12-10'},now)).toBe(null));
 });
+
+describe('AutoSchedule rules',()=>{
+ const programs:ProgramStep[]=[{language:'Python',path:'D:\\ETL\\first.py',interpreter:'python.exe'},{language:'Node.js',path:'E:\\Bots\\second.js',interpreter:'node.exe'},{language:'Python',path:'C:\\Other\\third.py',interpreter:'python.exe'}];
+ it('accepts absolute program paths outside the former root',()=>{expect(validProgramPath(programs[0]!.path)).toBe(true);expect(validProgramPath(programs[1]!.path)).toBe(true);expect(validProgramPath('\\\\server\\share\\app.py')).toBe(true);expect(validProgramPath('app.py')).toBe(false);});
+ it('filters ETL and Bots using the selected category',()=>{const task={...initialAutomations[0]!,category:'Bots' as const};expect(inCategory(task,'ETL')).toBe(false);expect(inCategory(task,'Bots')).toBe(true);expect(inCategory(task,'all')).toBe(true);});
+ it('completes Python then Node then Python in order',()=>{let execution={...initialExecutions[0]!,programs,completedSteps:0,logs:[]};execution=advanceProgram(execution) as typeof execution;expect(execution.completedSteps).toBe(1);expect(execution.status).toBe('RUNNING');expect(execution.logs[1]).toContain('Iniciando programa 2/3: Node.js');execution=advanceProgram(execution) as typeof execution;expect(execution.completedSteps).toBe(2);expect(execution.status).toBe('RUNNING');expect(execution.logs[3]).toContain('Iniciando programa 3/3: Python');execution=advanceProgram(execution) as typeof execution;expect(execution.completedSteps).toBe(3);expect(execution.status).toBe('SUCCESS');expect(execution.exitCode).toBe(0);});
+ it('does not start another program after cancellation or failure',()=>{for(const status of ['CANCELLED','FAILED'] as const){const execution={...initialExecutions[0]!,status,programs,completedSteps:1};expect(advanceProgram(execution)).toEqual(execution);}});
+ it('shows only the latest five executions for the selected automation',()=>{const rows=latestExecutions([...initialExecutions].reverse(),1);expect(rows).toHaveLength(5);expect(rows.every(e=>e.automationId===1)).toBe(true);expect(rows.map(e=>e.id)).toEqual([1048,1040,1032,1024,1016]);expect(latestExecutions(initialExecutions,999)).toEqual([]);});
+});
+
+it('classifies database ETL and Selenium/Outlook bots without unrelated tasks',()=>{expect(initialAutomations.filter(t=>automationCategory(t)==='ETL').map(t=>t.id)).toEqual([1,3,7]);expect(initialAutomations.filter(t=>automationCategory(t)==='Bots').map(t=>t.id)).toEqual([4,6]);expect(automationCategory(initialAutomations[4]!)).toBe('General');expect(inCategory(initialAutomations[4]!,'Bots')).toBe(false);expect(inCategory(initialAutomations[4]!,'all')).toBe(true);});
